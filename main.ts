@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync, writeFileSync } from "fs";
 
-const name = readdirSync("/input")[0];
-const text = readFileSync("/input/" + name, "utf8");
+const input = process.env.MAKEFUN_INPUT_DIR || "/input";
+const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const name = readdirSync(input)[0];
+const text = readFileSync(input + "/" + name, "utf8");
 const lines = text.split("\n");
 
 if (text.endsWith("\n")) {
@@ -12,4 +14,4 @@ const answer = text === ""
   ? ""
   : lines.map((line) => [...line].reverse().join("")).join("\n") + "\n";
 
-writeFileSync("/output/" + name.replace(/\.in$/, ".out"), answer);
+writeFileSync(output + "/" + name.replace(/\.in$/, ".out"), answer);
